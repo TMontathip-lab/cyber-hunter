@@ -5,7 +5,7 @@
    - app shell  : network-first (3 s), falls back to cache -> always fresh
                   when online, still opens when offline */
 
-const SHELL_CACHE = 'ch-shell-v1.0.1-stage3';
+const SHELL_CACHE = 'ch-shell-v1.0.2-review';
 const ASSET_CACHE = 'ch-assets-v1';
 const NETWORK_TIMEOUT = 3000;
 
