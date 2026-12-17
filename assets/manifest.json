@@ -1,0 +1,520 @@
+{
+ "img": {
+  "000_game_logo.webp": {
+   "bytes": 216678,
+   "v": "9eff0ca31d",
+   "w": 1536,
+   "h": 1024
+  },
+  "001_main_menu_background.webp": {
+   "bytes": 320392,
+   "v": "16db2f394b",
+   "w": 1672,
+   "h": 941
+  },
+  "002_nexus_exterior.webp": {
+   "bytes": 297544,
+   "v": "019af26f12",
+   "w": 1672,
+   "h": 941
+  },
+  "003_commander_akara.webp": {
+   "bytes": 215740,
+   "v": "20ef3077ff",
+   "w": 1086,
+   "h": 1448
+  },
+  "004_agent_ivy.webp": {
+   "bytes": 231452,
+   "v": "82d6a1eadd",
+   "w": 1086,
+   "h": 1448
+  },
+  "005_suspect_natee.webp": {
+   "bytes": 217280,
+   "v": "d0a4ef2872",
+   "w": 1086,
+   "h": 1448
+  },
+  "006_suspect_irin.webp": {
+   "bytes": 198622,
+   "v": "0d027c676d",
+   "w": 1086,
+   "h": 1448
+  },
+  "007_suspect_phakin.webp": {
+   "bytes": 224194,
+   "v": "1c1b7143d8",
+   "w": 1086,
+   "h": 1448
+  },
+  "008_suspect_mintra.webp": {
+   "bytes": 270396,
+   "v": "973d6fb2dd",
+   "w": 1086,
+   "h": 1448
+  },
+  "009_suspect_thanwa.webp": {
+   "bytes": 227138,
+   "v": "211662b2cf",
+   "w": 1086,
+   "h": 1448
+  },
+  "010_suspect_pimdao.webp": {
+   "bytes": 203716,
+   "v": "9fe3de8ffd",
+   "w": 1086,
+   "h": 1448
+  },
+  "011_suspect_tonkla.webp": {
+   "bytes": 230726,
+   "v": "63af3ed2d2",
+   "w": 1086,
+   "h": 1448
+  },
+  "012_suspect_rinrada.webp": {
+   "bytes": 242248,
+   "v": "ee8b3e6387",
+   "w": 1086,
+   "h": 1448
+  },
+  "013_suspect_wayu.webp": {
+   "bytes": 161798,
+   "v": "bea850696b",
+   "w": 1086,
+   "h": 1448
+  },
+  "014_command_center.webp": {
+   "bytes": 245562,
+   "v": "37ca674e4f",
+   "w": 1672,
+   "h": 941
+  },
+  "015_research_lab.webp": {
+   "bytes": 276770,
+   "v": "42f1bd42a6",
+   "w": 1672,
+   "h": 941
+  },
+  "016_security_room.webp": {
+   "bytes": 286898,
+   "v": "454b6ebe94",
+   "w": 1672,
+   "h": 941
+  },
+  "017_server_room.webp": {
+   "bytes": 325772,
+   "v": "2ffd9e97be",
+   "w": 1671,
+   "h": 941
+  },
+  "018_storage_room.webp": {
+   "bytes": 296118,
+   "v": "1d745fcb75",
+   "w": 1671,
+   "h": 941
+  },
+  "019_forensic_lab.webp": {
+   "bytes": 254656,
+   "v": "6439b9a7c6",
+   "w": 1670,
+   "h": 941
+  },
+  "020_office.webp": {
+   "bytes": 272184,
+   "v": "204fed4214",
+   "w": 1672,
+   "h": 941
+  },
+  "021_lobby.webp": {
+   "bytes": 313290,
+   "v": "244bafca26",
+   "w": 1672,
+   "h": 941
+  },
+  "022_interrogation_room.webp": {
+   "bytes": 199370,
+   "v": "a339e40f2c",
+   "w": 1671,
+   "h": 941
+  },
+  "023_corridor.webp": {
+   "bytes": 316702,
+   "v": "8982a4854e",
+   "w": 1672,
+   "h": 941
+  },
+  "024_employee_id.webp": {
+   "bytes": 176648,
+   "v": "72bb9130d4",
+   "w": 1024,
+   "h": 1536
+  },
+  "025_usb_drive.webp": {
+   "bytes": 164220,
+   "v": "9922fa95e4",
+   "w": 1536,
+   "h": 1024
+  },
+  "026_01_notebook.webp": {
+   "bytes": 366210,
+   "v": "6d8a5a17e2",
+   "w": 1535,
+   "h": 1024
+  },
+  "026_02_notebook.webp": {
+   "bytes": 329464,
+   "v": "911e84150a",
+   "w": 1536,
+   "h": 1024
+  },
+  "026_03_notebook.webp": {
+   "bytes": 314748,
+   "v": "9cd504d4c9",
+   "w": 1536,
+   "h": 1024
+  },
+  "026_04_notebook_uv.webp": {
+   "bytes": 462938,
+   "v": "bd85d1f2f0",
+   "w": 1536,
+   "h": 1024
+  },
+  "027_01_maintenance_document.webp": {
+   "bytes": 322340,
+   "v": "e99abef80e",
+   "w": 1086,
+   "h": 1448
+  },
+  "028_uv_flashlight.webp": {
+   "bytes": 211864,
+   "v": "8148f8d527",
+   "w": 1254,
+   "h": 1254
+  },
+  "029_scout_robot.webp": {
+   "bytes": 250650,
+   "v": "4f9185de71",
+   "w": 1254,
+   "h": 1254
+  },
+  "030_robot_mission_map.webp": {
+   "bytes": 268726,
+   "v": "15e51334d1",
+   "w": 1254,
+   "h": 1254
+  },
+  "031_recovery_machine.webp": {
+   "bytes": 251202,
+   "v": "de0b7b89b9",
+   "w": 1254,
+   "h": 1254
+  },
+  "032_backup_drive.webp": {
+   "bytes": 252682,
+   "v": "21b163192e",
+   "w": 1254,
+   "h": 1254
+  },
+  "033_project_x_dossier.webp": {
+   "bytes": 430474,
+   "v": "2836b4326b",
+   "w": 1254,
+   "h": 1254
+  },
+  "034_ending_scene.webp": {
+   "bytes": 307440,
+   "v": "8387c09d31",
+   "w": 1672,
+   "h": 941
+  },
+  "035_certificate_template.webp": {
+   "bytes": 267798,
+   "v": "a28d34fbd6",
+   "w": 1491,
+   "h": 1055
+  }
+ },
+ "audio": {
+  "BGM.mp3": {
+   "bytes": 2509575,
+   "v": "6a289b3d0c"
+  },
+  "M01_AKR_01.mp3": {
+   "bytes": 72045,
+   "v": "c5d12fc53c"
+  },
+  "M01_AKR_02.mp3": {
+   "bytes": 95277,
+   "v": "7136fdb592"
+  },
+  "M01_AKR_03.mp3": {
+   "bytes": 67245,
+   "v": "6de38f2ea6"
+  },
+  "M01_AKR_04.mp3": {
+   "bytes": 64173,
+   "v": "625e768e9e"
+  },
+  "M01_IVY_01.mp3": {
+   "bytes": 60141,
+   "v": "51db2a851a"
+  },
+  "M01_IVY_02.mp3": {
+   "bytes": 45357,
+   "v": "3ccceea756"
+  },
+  "M01_UNK_01.mp3": {
+   "bytes": 35949,
+   "v": "d604486fe2"
+  },
+  "M02_IVY_01.mp3": {
+   "bytes": 60717,
+   "v": "cf43e803dc"
+  },
+  "M02_IVY_02.mp3": {
+   "bytes": 60141,
+   "v": "1aafb8f75b"
+  },
+  "M02_IVY_03.mp3": {
+   "bytes": 48045,
+   "v": "77faaf11c4"
+  },
+  "M03_AKR_01.mp3": {
+   "bytes": 59757,
+   "v": "3761809672"
+  },
+  "M03_IVY_01.mp3": {
+   "bytes": 43053,
+   "v": "2af405735b"
+  },
+  "M03_IVY_02.mp3": {
+   "bytes": 48621,
+   "v": "a4603ba978"
+  },
+  "M03_IVY_03.mp3": {
+   "bytes": 49005,
+   "v": "eab47c1889"
+  },
+  "M03_IVY_04.mp3": {
+   "bytes": 56877,
+   "v": "ca3aecdd3f"
+  },
+  "M03_IVY_05.mp3": {
+   "bytes": 63981,
+   "v": "332ba96ec2"
+  },
+  "M04_IVY_01.mp3": {
+   "bytes": 69933,
+   "v": "d4d32050cc"
+  },
+  "M04_IVY_02.mp3": {
+   "bytes": 42861,
+   "v": "f62e124326"
+  },
+  "M04_IVY_03.mp3": {
+   "bytes": 52077,
+   "v": "b183244ffd"
+  },
+  "M05_IVY_01.mp3": {
+   "bytes": 42477,
+   "v": "ebbe08cfc3"
+  },
+  "M05_IVY_02.mp3": {
+   "bytes": 75501,
+   "v": "f6add3466b"
+  },
+  "M05_SYS_01.mp3": {
+   "bytes": 30957,
+   "v": "c606870bc7"
+  },
+  "M05_SYS_02.mp3": {
+   "bytes": 101421,
+   "v": "9981385065"
+  },
+  "M06_IVY_01.mp3": {
+   "bytes": 69741,
+   "v": "2204bde20d"
+  },
+  "M06_IVY_02.mp3": {
+   "bytes": 36717,
+   "v": "a8ffdcc0a9"
+  },
+  "M06_IVY_03.mp3": {
+   "bytes": 40941,
+   "v": "f003144ae1"
+  },
+  "M07_IVY_01.mp3": {
+   "bytes": 73389,
+   "v": "fbddfcb62d"
+  },
+  "M07_IVY_02.mp3": {
+   "bytes": 32301,
+   "v": "5ba80949ff"
+  },
+  "M07_IVY_03.mp3": {
+   "bytes": 57645,
+   "v": "31efcc8e08"
+  },
+  "M08_IVY_01.mp3": {
+   "bytes": 49965,
+   "v": "6f376563cb"
+  },
+  "M08_IVY_02.mp3": {
+   "bytes": 38445,
+   "v": "5aefc2ffda"
+  },
+  "M08_IVY_03.mp3": {
+   "bytes": 49005,
+   "v": "70f3f993ea"
+  },
+  "M08_SYS_01.mp3": {
+   "bytes": 45933,
+   "v": "ed172532a2"
+  },
+  "M09_IVY_01.mp3": {
+   "bytes": 82221,
+   "v": "9c949c4798"
+  },
+  "M09_IVY_02.mp3": {
+   "bytes": 53805,
+   "v": "ae695c467c"
+  },
+  "M09_IVY_03.mp3": {
+   "bytes": 50925,
+   "v": "fa9e69b190"
+  },
+  "M09_SYS_01.mp3": {
+   "bytes": 44781,
+   "v": "3c1db91191"
+  },
+  "M09_SYS_02.mp3": {
+   "bytes": 22509,
+   "v": "c5abe75fa1"
+  },
+  "M10_IVY_01.mp3": {
+   "bytes": 67437,
+   "v": "214a296a6e"
+  },
+  "M10_IVY_02.mp3": {
+   "bytes": 43437,
+   "v": "94f6e0f39a"
+  },
+  "M10_IVY_03.mp3": {
+   "bytes": 77229,
+   "v": "bc7f21d2ae"
+  },
+  "M11_IRN_01.mp3": {
+   "bytes": 54189,
+   "v": "5dd5fb06f6"
+  },
+  "M11_IVY_01.mp3": {
+   "bytes": 44397,
+   "v": "c75259cab3"
+  },
+  "M11_MTR_01.mp3": {
+   "bytes": 33453,
+   "v": "31954b1056"
+  },
+  "M11_NTE_01.mp3": {
+   "bytes": 37869,
+   "v": "3bcafc23f4"
+  },
+  "M11_PKN_01.mp3": {
+   "bytes": 35565,
+   "v": "7afa6895ea"
+  },
+  "M11_PMD_01.mp3": {
+   "bytes": 53229,
+   "v": "386e94294c"
+  },
+  "M11_RNR_01.mp3": {
+   "bytes": 50541,
+   "v": "31708506f7"
+  },
+  "M11_THW_01.mp3": {
+   "bytes": 57069,
+   "v": "c2dd49352c"
+  },
+  "M11_TKL_01.mp3": {
+   "bytes": 57069,
+   "v": "a8181fe403"
+  },
+  "M11_WYU_01.mp3": {
+   "bytes": 46317,
+   "v": "b619363dd4"
+  },
+  "M12_IVY_01.mp3": {
+   "bytes": 54381,
+   "v": "3415941a7f"
+  },
+  "M12_IVY_02.mp3": {
+   "bytes": 41517,
+   "v": "403e446905"
+  },
+  "M12_IVY_03.mp3": {
+   "bytes": 58221,
+   "v": "b2d8120698"
+  },
+  "M13_IVY_01.mp3": {
+   "bytes": 49773,
+   "v": "5328572a3c"
+  },
+  "M13_IVY_02.mp3": {
+   "bytes": 41325,
+   "v": "d5f4965cb0"
+  },
+  "M13_IVY_03.mp3": {
+   "bytes": 38829,
+   "v": "458ae1f2ae"
+  },
+  "M14_AKR_01.mp3": {
+   "bytes": 49389,
+   "v": "3687ef78aa"
+  },
+  "M14_AKR_02.mp3": {
+   "bytes": 63021,
+   "v": "b5d58c87a8"
+  },
+  "M14_AKR_03.mp3": {
+   "bytes": 51693,
+   "v": "dcf47f441f"
+  },
+  "M14_IVY_01.mp3": {
+   "bytes": 48237,
+   "v": "920831eb43"
+  },
+  "M14_SYS_01.mp3": {
+   "bytes": 16749,
+   "v": "e3f47a2911"
+  },
+  "M15_AKR_01.mp3": {
+   "bytes": 78957,
+   "v": "f148e5e07b"
+  },
+  "M15_AKR_02.mp3": {
+   "bytes": 73773,
+   "v": "96cba3dbfa"
+  },
+  "M15_IVY_01.mp3": {
+   "bytes": 85677,
+   "v": "529ce2a229"
+  },
+  "M15_SYS_01.mp3": {
+   "bytes": 12333,
+   "v": "4627561789"
+  },
+  "M15_THW_01.mp3": {
+   "bytes": 65325,
+   "v": "d370a15d89"
+  },
+  "M15_THW_02.mp3": {
+   "bytes": 89517,
+   "v": "3863e866c2"
+  },
+  "M15_TKL_01.mp3": {
+   "bytes": 27693,
+   "v": "7e8deedaf9"
+  }
+ }
+}
