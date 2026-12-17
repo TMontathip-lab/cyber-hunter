@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1d3f">
+  <title>CYBER HUNTER : คดีโจรกรรม PROJECT X</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- start fetching the two files needed first, before any script runs -->
+  <link rel="preload" as="fetch" href="assets/manifest.json" crossorigin>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/loader.css">
+</head>
+<body>
+
+  <!-- ===== game structure (unchanged) ===== -->
+  <div id="app">
+    <div id="bg"><img id="bgimg" alt=""></div>
+    <canvas id="fx"></canvas>
+    <div id="scene"></div>
+    <div id="hud"></div>
+    <div id="dlg"></div>
+    <div id="tip" class="pn"></div>
+    <div id="holo"></div>
+    <div id="book"></div>
+    <div id="wipe"></div>
+    <div class="scan"></div>
+  </div>
+
+  <!-- ===== NEXUS secure-boot loading screen ===== -->
+  <section id="loading-screen">
+    <canvas id="boot-canvas"></canvas>
+    <span class="boot-corner tl"></span><span class="boot-corner tr"></span>
+    <span class="boot-corner bl"></span><span class="boot-corner br"></span>
+    <div class="boot-top"><span>NEXUS · SECURE ACCESS</span><span>CASE 001</span></div>
+
+    <div class="boot-main">
+      <img id="loading-logo" alt="NEXUS CYBER HUNTER" hidden>
+      <div id="loading-title">CYBER HUNTER</div>
+      <div id="loading-subtitle">CASE 001 — คดีโจรกรรม PROJECT X</div>
+
+      <div id="boot-log" aria-hidden="true"></div>
+
+      <div id="loading-track" role="progressbar" aria-label="กำลังโหลดเกม"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="loading-bar"></div>
+      </div>
+
+      <div class="boot-row">
+        <div id="loading-percent">0%</div>
+        <div id="loading-phase">CONNECTING</div>
+      </div>
+      <div id="loading-status" role="status" aria-live="polite">กำลังเชื่อมต่อระบบ NEXUS...</div>
+
+      <button id="loading-retry" class="btn g" type="button" hidden onclick="location.reload()">ลองใหม่</button>
+    </div>
+
+    <div id="boot-tip"><b>ข้อมูลสืบสวน</b><span id="boot-tip-text"></span></div>
+  </section>
+
+  <footer id="game-footer">CYBER HUNTER : คดีโจรกรรม PROJECT X | พัฒนาโดย Montathip T.</footer>
+
+  <!-- ===== scripts (classic scripts share one global scope; order matters) ===== -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/asset-engine.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/dialogue.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/certificate.js"></script>
+  <script src="js/game.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(err => console.warn('Service worker:', err));
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+const DatabaseEngine=(()=>{
+const key='ch3-session', qkey='ch3-pending'; let sid,queue={},running=null,err=null,lastSync=null,timer;
+const read=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+function persist(){try{localStorage.setItem(qkey,JSON.stringify(queue));return true}catch(e){return false}}
+function getSessionId(){if(!sid){sid=read(key)||crypto.randomUUID();try{localStorage.setItem(key,sid)}catch(e){}}return sid}
+function newSession(){sid=crypto.randomUUID();try{localStorage.setItem(key,sid)}catch(e){}return sid}
+function message(t){let e=document.getElementById('database-status');if(!e){e=document.createElement('span');e.id='database-status';Object.assign(e.style,{position:'fixed',bottom:'42px',left:'12px',zIndex:10001,fontSize:'11px',background:'#030814',color:'#d8aa53',padding:'4px'});document.body.append(e)}e.textContent=t}
+function retry(){if(running)return running;clearTimeout(timer);running=(async()=>{try{for(const id of Object.keys(queue)){const data=queue[id];await GasApi.call('syncProgress',data);if(queue[id]===data)delete queue[id];persist();lastSync=new Date().toISOString()}err=null;message(Object.keys(queue).length?'รอซิงค์':'บันทึกฐานข้อมูลแล้ว');return !Object.keys(queue).length}catch(e){err=String(e.message||e);message(persist()?'รอซิงค์ฐานข้อมูล':'ยังบันทึกฐานข้อมูลไม่ได้');return false}})().finally(()=>{running=null;if(Object.keys(queue).length)timer=setTimeout(retry,err?15000:100)});return running}
+function sync(s,seconds=0){if(!s?.prefix||!s.full||!s.nick)return Promise.resolve(false);const id=getSessionId();const data={sid:id,prefix:s.prefix,full:s.full,nick:s.nick,level:s.level,completed:Math.min(15,Math.max(0,s.done||0)),score:Math.min(100,Math.max(0,Object.values(s.sc||{}).reduce((a,b)=>a+(Number(b)||0),0))),hints:Math.max(0,s.hints||0),seconds:Math.floor(Math.max(0,seconds))};if(!queue[id]||queue[id].completed<=data.completed)queue[id]=data;persist();return retry()}
+async function ensureSynced(s,seconds){await sync(s,seconds);if(queue[getSessionId()])await retry();return !queue[getSessionId()]}
+function init(){getSessionId();try{queue=JSON.parse(read(qkey)||'{}')}catch(e){}window.addEventListener('online',retry);if(Object.keys(queue).length)retry()}
+function rank(s){return s>=95?'LEGENDARY DETECTIVE':s>=85?'MASTER DETECTIVE':s>=75?'ELITE DETECTIVE':s>=60?'CYBER AGENT':'CADET DETECTIVE'}
+return Object.freeze({init,sync,retry,ensureSynced,rank,newSession,getSessionId,status:()=>({sessionId:getSessionId(),pending:!!queue[getSessionId()],syncing:!!running,lastError:err,lastSync})});})();

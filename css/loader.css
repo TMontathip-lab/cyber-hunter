@@ -1,0 +1,298 @@
+/* CYBER HUNTER - shell + NEXUS secure-boot loading screen */
+
+:root {
+  --footer-height: calc(32px + env(safe-area-inset-bottom, 0px));
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #030814;
+}
+
+[hidden] { display: none !important; }
+
+#app { bottom: var(--footer-height); }
+#musicPanel { bottom: calc(var(--footer-height) + 10px); }
+
+#game-footer {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: var(--footer-height);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px env(safe-area-inset-bottom, 0px);
+  background: #030814;
+  border-top: 1px solid #d8aa5344;
+  color: #d8aa53;
+  font: 400 10px/1.4 'Prompt', 'Noto Sans Thai', system-ui, sans-serif;
+  text-align: center;
+}
+
+/* ---------- loading screen ---------- */
+
+#loading-screen {
+  position: fixed;
+  inset: 0 0 var(--footer-height) 0;
+  z-index: 9000;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top, 0px)) 20px 20px;
+  gap: 0;
+  color: #e8f4ff;
+  font-family: 'Prompt', 'Noto Sans Thai', system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 38%, #11305a 0%, #071229 55%, #030814 100%);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+#loading-screen.leaving {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+#boot-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: .9;
+}
+
+/* moving scan line + CRT lines */
+#loading-screen::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 22%;
+  top: -25%;
+  background: linear-gradient(transparent, rgba(53, 230, 255, .10), transparent);
+  animation: bootSweep 4.5s linear infinite;
+  pointer-events: none;
+}
+
+#loading-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .16) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+
+@keyframes bootSweep {
+  to { top: 110%; }
+}
+
+/* HUD corner brackets */
+.boot-corner {
+  position: absolute;
+  width: 34px; height: 34px;
+  border: 2px solid #d8aa53;
+  opacity: .7;
+  pointer-events: none;
+}
+.boot-corner.tl { top: 14px; left: 14px; border-right: 0; border-bottom: 0; }
+.boot-corner.tr { top: 14px; right: 14px; border-left: 0; border-bottom: 0; }
+.boot-corner.bl { bottom: 14px; left: 14px; border-right: 0; border-top: 0; }
+.boot-corner.br { bottom: 14px; right: 14px; border-left: 0; border-top: 0; }
+
+.boot-top {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top, 0px));
+  left: 60px; right: 60px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: .18em;
+  color: #35e6ff;
+  text-shadow: 0 0 10px #35e6ff88;
+  opacity: .85;
+}
+
+.boot-main {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#loading-logo {
+  width: min(380px, 70vw);
+  max-height: 34vh;
+  object-fit: contain;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 28px #d8aa5355);
+  animation: logoIn 1s cubic-bezier(.2, .8, .2, 1) both, logoGlow 3.2s ease-in-out 1s infinite;
+}
+
+@keyframes logoIn {
+  from { opacity: 0; transform: scale(.88); filter: blur(10px) drop-shadow(0 0 0 #0000); }
+}
+
+@keyframes logoGlow {
+  50% { filter: drop-shadow(0 0 40px #35e6ff55); }
+}
+
+#loading-title {
+  font-size: 13px;
+  letter-spacing: .32em;
+  color: #d8aa53;
+  font-weight: 600;
+  text-align: center;
+}
+
+#loading-subtitle {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: #35e6ff;
+  text-align: center;
+  letter-spacing: .06em;
+}
+
+/* terminal log */
+#boot-log {
+  width: 100%;
+  min-height: 112px;
+  margin-top: 22px;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  font: 400 12.5px/1.65 ui-monospace, Menlo, Consolas, 'Prompt', monospace;
+  color: #7cf5ff;
+  background: rgba(3, 8, 20, .6);
+  border: 1px solid rgba(53, 230, 255, .28);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  overflow: hidden;
+}
+
+.bl {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: blIn .25s ease-out both;
+}
+.bl.ok { color: #55e6a5; }
+.bl.warn { color: #ffd27a; }
+.bl.err { color: #ff8b97; }
+.bl:last-child::after {
+  content: "▌";
+  margin-left: 4px;
+  animation: blink 1s steps(2) infinite;
+}
+
+@keyframes blIn { from { opacity: 0; transform: translateX(-8px); } }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* skewed segmented progress bar */
+#loading-track {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  margin-top: 18px;
+  background: #0c1a38;
+  border: 1px solid rgba(216, 170, 83, .55);
+  transform: skewX(-24deg);
+  overflow: hidden;
+}
+
+#loading-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: linear-gradient(90deg, #35e6ff, #d8aa53);
+  box-shadow: 0 0 16px #35e6ff88;
+}
+
+#loading-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(3, 8, 20, .85) 14px 17px);
+}
+
+.boot-row {
+  width: 100%;
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+#loading-percent {
+  font-size: 22px;
+  font-weight: 600;
+  color: #d8aa53;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 14px #d8aa5366;
+}
+
+#loading-phase {
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  color: #9fb6d8;
+  text-align: right;
+}
+
+#loading-status {
+  width: 100%;
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: #9fb6d8;
+  min-height: 1.6em;
+}
+
+#loading-retry { margin-top: 16px; }
+
+/* investigator tips */
+#boot-tip {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  width: min(600px, calc(100% - 40px));
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #cfe3ff;
+}
+
+#boot-tip b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 10.5px;
+  letter-spacing: .24em;
+  color: #d8aa53;
+}
+
+#boot-tip span {
+  display: block;
+  transition: opacity .5s;
+}
+
+#boot-tip span.fade { opacity: 0; }
+
+@media (max-width: 600px) {
+  .boot-top { left: 52px; right: 52px; font-size: 9.5px; }
+  #boot-log { font-size: 11.5px; min-height: 100px; }
+  #boot-tip { bottom: 40px; font-size: 12.5px; }
+}
+
+@media (max-height: 560px) {
+  #loading-logo { max-height: 22vh; }
+  #boot-log { min-height: 76px; margin-top: 10px; }
+  #boot-tip { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #loading-screen::before, #loading-logo, .bl { animation: none !important; }
+}
